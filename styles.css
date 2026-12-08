@@ -1,1 +1,194 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#172b42;background:#f3f6fa}header,footer{background:#10253e;color:white;padding:1rem}nav{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}nav a{color:white}.brand{font-weight:750;text-decoration:none}.links,.actions{display:flex;gap:1rem;flex-wrap:wrap}main{max-width:1050px;margin:auto;padding:1.5rem}section{margin:0 0 2rem}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:.4em 0}h2{font-size:1.7rem}h3,h4{margin:.5em 0}.hero{background:#10253e;color:white;padding:clamp(1.5rem,5vw,4rem);border-radius:16px}.hero p{max-width:65ch}.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;font-weight:700}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}article{background:white;border:1px solid #d9e2ec;border-radius:12px;padding:1.5rem}a{color:#174eab;overflow-wrap:anywhere}a:focus-visible,button:focus-visible{outline:3px solid #e6a21a;outline-offset:4px}.button,button{display:inline-block;background:#245dbb;color:white;padding:.65rem 1rem;border:0;border-radius:7px;font:inherit;text-decoration:none;cursor:pointer}.secondary{background:white;color:#10253e}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:white;padding:1rem;z-index:2}footer{text-align:center}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:.7rem;border:1px solid #d9e2ec}nav a[aria-current=page]{text-decoration-thickness:3px}@media print{header,footer,button,.skip{display:none}body{background:white}article{break-inside:avoid}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    font: 16px/1.65 system-ui, sans-serif;
+    color: #172b42;
+    background: #f3f6fa
+}
+
+header,
+footer {
+    background: #10253e;
+    color: white;
+    padding: 1rem
+}
+
+nav {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap
+}
+
+nav a {
+    color: white
+}
+
+.brand {
+    font-weight: 750;
+    text-decoration: none
+}
+
+.links,
+.actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 1.5rem
+}
+
+section {
+    margin: 0 0 2rem
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin: .4em 0
+}
+
+h2 {
+    font-size: 1.7rem
+}
+
+h3,
+h4 {
+    margin: .5em 0
+}
+
+.hero {
+    background: #10253e;
+    color: white;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    border-radius: 16px
+}
+
+.hero p {
+    max-width: 65ch
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: .78rem;
+    font-weight: 700
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1rem
+}
+
+article {
+    background: white;
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
+    padding: 1.5rem
+}
+
+a {
+    color: #174eab;
+    overflow-wrap: anywhere
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #e6a21a;
+    outline-offset: 4px
+}
+
+.button,
+button {
+    display: inline-block;
+    background: #245dbb;
+    color: white;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: 7px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer
+}
+
+.secondary {
+    background: white;
+    color: #10253e
+}
+
+.skip {
+    position: absolute;
+    left: -9999px
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background: white;
+    padding: 1rem;
+    z-index: 2
+}
+
+footer {
+    text-align: center
+}
+
+.table-wrap {
+    overflow-x: auto
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white
+}
+
+th,
+td {
+    text-align: left;
+    padding: .7rem;
+    border: 1px solid #d9e2ec
+}
+
+nav a[aria-current=page] {
+    text-decoration-thickness: 3px
+}
+
+@media print {
+
+    header,
+    footer,
+    button,
+    .skip {
+        display: none
+    }
+
+    body {
+        background: white
+    }
+
+    article {
+        break-inside: avoid
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+}
