@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nippon Collective — Final Project Case Study | Vincent Steiner</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav aria-label="Main navigation">
+        <a class="brand" href="index.html">Vincent Steiner</a>
+        <div class="links">
+          <a href="layout-a.html">Portfolio</a>
+          <a href="common-thread-final.html">COMMON THREAD</a>
+          <a href="nippon-collective-final.html" aria-current="page">Nippon Collective</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">IS117-005 · Final project · December 2026</p>
+        <h1>Nippon Collective — Discover Japan Through Products and Stories</h1>
+        <p>Building a cultural shopping experience where visitors discover Japanese crafts, complete a simulated purchase, and recover their order after refreshing the page.</p>
+        <p><strong>My contribution:</strong> I researched competing stores, selected the customer and story-first direction, developed and documented the HTML, CSS, JavaScript, demo cart and order history with AI assistance, evaluated review comments, and specified improvements and verification checks.</p>
+        <div class="actions">
+          <a class="button" href="https://vjs6-njit.github.io/IS117-Nippon-Collective/version-b.html">Try selected Version B</a>
+          <a class="button secondary" href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective">See the code</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem and customer</h2>
+        <p>Nippon Collective is for people interested in both Japanese popular culture and traditional crafts. Our example customer is a cultural explorer who wants to understand what a furoshiki wrapping cloth is, select one or more products, and complete a clearly labeled demo order. A product catalog alone does not always explain the meaning or history of the items it sells.</p>
+        <p>I reviewed CDJapan, Japanese Taste, and Japan Objects Store. That research led me toward a hybrid experience: organized categories, search and filtering for practical shopping, plus cultural explanations for people who want to learn. These are design choices for an educational prototype, not measured claims about purchasing behavior.</p>
+        <p><a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective/blob/main/RESEARCH.md">Read the research and comparisons</a>.</p>
+      </section>
+
+      <section aria-labelledby="solution">
+        <h2 id="solution">Two versions and the chosen solution</h2>
+        <p><a href="https://vjs6-njit.github.io/IS117-Nippon-Collective/version-a.html">Version A</a> is product-first, emphasizing search and category browsing. <a href="https://vjs6-njit.github.io/IS117-Nippon-Collective/version-b.html">Version B</a> is story-first, starting with cultural themes that connect readers to relevant sample products. Both use the same fictional catalog, cart, simulated checkout, and same-browser order history, making the entry experience the main comparison.</p>
+        <p><strong>I chose Version B</strong> because Japanese cultural appreciation should be part of discovering an item, not an afterthought. In the recorded review, Version B's <strong>Explore crafts</strong> path made furoshiki easy to find. That observation supports the choice, but does not establish a conversion-rate advantage.</p>
+        <p>Orders are saved in <code>localStorage</code> as demo references, quantities and totals. They persist after reload in the same browser when storage remains available. The site does not process payments, store customer information, or synchronize across devices.</p>
+      </section>
+
+      <section aria-labelledby="demo">
+        <h2 id="demo">Live customer walkthrough</h2>
+        <ol>
+          <li>Open <a href="https://vjs6-njit.github.io/IS117-Nippon-Collective/version-b.html">Version B</a> and select the <strong>Explore crafts</strong> story.</li>
+          <li>Find the <strong>Furoshiki Wrapping Cloth</strong> and open its cultural source to learn what it is.</li>
+          <li>Add <strong>two Furoshiki cloths at $24 each</strong> and <strong>one Folding Fan at $20</strong>. The expected total is <strong>$68.00</strong>.</li>
+          <li>Increase the Folding Fan quantity to two. The updated expected total is <strong>$88.00</strong>.</li>
+          <li>Complete the <strong>simulated checkout</strong> and note the newly generated reference and total.</li>
+          <li>Reload the page, open <strong>Order History</strong>, and show that the saved reference, items, total and origin version still match.</li>
+        </ol>
+        <p>Generated order references vary with every demo. If the browser contains earlier demo records, use the latest reference rather than assuming that Order History is empty.</p>
+      </section>
+
+      <section aria-labelledby="review">
+        <h2 id="review">Feedback, changes and retry status</h2>
+        <p>Classmate Konrad Sikorski posted a review of both versions on December 8. He reported successful simulated orders and reload recovery, but noted that the cart message stayed on an old “added” notice even after quantities changed or checkout finished. Shared history also made it difficult to identify whether orders came from A or B, and the original furoshiki source covered the topic only briefly.</p>
+        <p>After reviewing that feedback, I used ChatGPT to help plan and implement <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective/pull/6">PR #6</a>. It updates status messages when the cart changes, labels new orders by originating version while preserving older records, and links to a more focused Japanese government article about furoshiki. The remaining suggestion—making the lower product grid in B more distinct—was deferred because a shared grid supports a cleaner comparison.</p>
+        <p><strong>Important disclosure:</strong> Konrad explicitly said Claude performed the initial browser actions at his request; Konrad reviewed and posted the results. This is peer-supervised AI browser testing, not an independently observed human-only usability test. The same-reviewer post-fix retry and post-fix published-site verification are not documented as complete. They remain pending, so I do not claim these rubric requirements have been met.</p>
+        <p>See <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective/issues/3">peer feedback Issue #3</a>, <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective/pull/6">improvement PR #6</a>, and <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective/blob/main/IMPROVE.md">the Improve record</a>.</p>
+      </section>
+
+      <section aria-labelledby="checks">
+        <h2 id="checks">Checks and actual evidence</h2>
+        <p>Earlier owner-recorded verification reported eight local and eight final published checks passing on the storefront versions. These included navigation, cultural links, search, filtering, quantity/cart behavior, simulated checkout, saved order history after reload, a mobile layout, and keyboard interaction. The reviewer-assisted browser report additionally recorded Version A at <strong>$80.00</strong> and Version B at <strong>$88.00</strong>, with their respective generated references recovered after reload.</p>
+        <p>Those checks were performed on the pre-improvement build, so they must not be represented as testing the latest fixes. A final live check should repeat the cart feedback, order-version label, source link, mobile and keyboard flow, and order recovery on the published site.</p>
+        <p><a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective/blob/main/BUILD-AB.md">Read the Build A/B record and test steps</a>.</p>
+      </section>
+
+      <section aria-labelledby="contribution">
+        <h2 id="contribution">Contribution, lessons and what comes next</h2>
+        <p>I led the documented concept, research, design comparison, prototype development, and AI-assisted revisions in the <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective">Nippon Collective repository</a>. I reviewed the feedback and the associated fixes. The current repository identifies this as <strong>individual work</strong>; there is no verified teammate implementation or teammate-to-teammate code review to claim. Konrad was a reviewer, not a listed teammate.</p>
+        <p>What I learned is that successful checkout alone does not guarantee clear interaction feedback. The order message has to reflect the latest action, and a saved order should communicate where it came from. I also learned how to combine cultural storytelling with straightforward product navigation while keeping a comparison fair.</p>
+        <p>Next I would request Konrad's uncoached post-fix retry, perform a fresh published mobile/keyboard test, and explore more distinctive cultural stories or source-backed product information. The sample catalog and local-only checkout remain educational limitations.</p>
+      </section>
+
+      <section aria-labelledby="links">
+        <h2 id="links">Project evidence and links</h2>
+        <ul>
+          <li><a href="https://vjs6-njit.github.io/IS117-Nippon-Collective/version-b.html">Try Version B — selected storefront</a></li>
+          <li><a href="https://vjs6-njit.github.io/IS117-Nippon-Collective/version-a.html">Compare Version A</a></li>
+          <li><a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective">View the repository and code</a></li>
+          <li><a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective/issues/3">Read peer feedback and retry request</a></li>
+          <li><a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective/blob/main/IMPROVE.md">Read the Improve report</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>Vincent Steiner · IS117-005 · NJIT</footer>
+  </body>
+</html>
