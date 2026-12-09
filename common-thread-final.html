@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>COMMON THREAD — T-shirt Final Case Study | Vincent Steiner</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav aria-label="Main navigation">
+        <a class="brand" href="index.html">Vincent Steiner</a>
+        <div class="links">
+          <a href="layout-a.html">Portfolio</a>
+          <a href="build-ab.html">Portfolio Build A/B</a>
+          <a href="common-thread-final.html" aria-current="page">COMMON THREAD</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">IS117-005 · Final product · December 2026</p>
+        <h1>COMMON THREAD — Everyday White Tee</h1>
+        <p>Designing a simple, inclusive T-shirt storefront where a shopper can place a simulated order and find the same reference and total after reloading.</p>
+        <p><strong>My contribution:</strong> I chose the target audience and Modernist direction, compared competitors and two designs, developed the storefront and checkout with AI assistance, and documented and checked the results.</p>
+        <div class="actions">
+          <a class="button" href="https://vjs6-njit.github.io/IS117-Brand-Studio/explorations/modernist.html">Try the selected store</a>
+          <a class="button secondary" href="https://github.com/VJS6-NJIT/IS117-Brand-Studio">View source code</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem and audience</h2>
+        <p>Shopping for an everyday shirt should not require learning a complicated interface. COMMON THREAD targets a broad audience seeking a versatile, comfortable-feeling basic and a straightforward way to choose size and quantity. Comfort is part of the proposed brand positioning, not a verified physical-product claim.</p>
+        <p>In the research comparison, UNIQLO stood out for a clear shopping experience. Everlane and Hanes were also reviewed. I chose a simple Modernist layout with clear purchase controls, warm neutral colors and a welcoming message: “Different lives. One common thread.” This direction aims to make the product approachable without relying on narrow identity labels.</p>
+        <p><a href="https://vjs6-njit.github.io/IS117-Brand-Studio/research.html">See the underlying competitor research</a>.</p>
+      </section>
+
+      <section aria-labelledby="solution">
+        <h2 id="solution">The working solution</h2>
+        <p>Both published versions share the same Everyday White Tee at a fictional $28 per shirt, sizes S–XL, quantity selection, bag updates, input validation, simulated checkout and saved completed-order history.</p>
+        <ul>
+          <li><a href="https://vjs6-njit.github.io/IS117-Brand-Studio/explorations/modernist.html">Modernist — selected launch version</a>: clean, organized and straightforward.</li>
+          <li><a href="https://vjs6-njit.github.io/IS117-Brand-Studio/explorations/postmodernist.html">Postmodernist — alternate version</a>: expressive styling with the same workflow.</li>
+        </ul>
+        <p>After completing a demo order, the browser saves its unique reference, selected size, quantity and total using <code>localStorage</code>. The shopper can refresh the same browser and use <strong>Order History</strong> to find that order again. The unfinished bag itself is temporary and resets on reload. No payments are processed, and saved orders are limited to that browser and website origin.</p>
+      </section>
+
+      <section aria-labelledby="demo">
+        <h2 id="demo">Live demonstration</h2>
+        <ol>
+          <li>Open the <a href="https://vjs6-njit.github.io/IS117-Brand-Studio/explorations/modernist.html">Modernist storefront</a>.</li>
+          <li>Choose size M and quantity 2. Add them to the bag; the expected total is <strong>$56.00</strong>.</li>
+          <li>Use a fictitious customer name and place the demo order. Record the generated reference.</li>
+          <li>Reload the page in the same browser. Select <strong>Order History</strong> and compare the saved reference and $56.00 total.</li>
+          <li>Optionally open the Postmodernist version in that same browser and find the shared history.</li>
+        </ol>
+        <p>The reference generated during the live demo is unique, so it will not match a previously recorded sample reference.</p>
+      </section>
+
+      <section aria-labelledby="improved">
+        <h2 id="improved">What changed after review</h2>
+        <p>An AI-assisted code review identified unclear, duplicated reload language. I revised both storefronts to distinguish an unfinished bag from a saved order. I also added a direct <strong>Order History</strong> navigation link, plus controls that let a shopper increase or decrease quantities for one size without clearing the entire bag. These changes make it easier to find orders and correct quantities.</p>
+        <p>The implementation and decision trail are recorded in <a href="https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/7">GitHub Issue #7</a>, the merged <a href="https://github.com/VJS6-NJIT/IS117-Brand-Studio/pull/9">Improve PR #9</a>, and the <a href="https://vjs6-njit.github.io/IS117-Brand-Studio/build-ab.html#improve">Improve project record</a>.</p>
+        <p><strong>Review limitation:</strong> These were developer-identified, AI-assisted changes, <em>not</em> observations from a classmate. No independent classmate T-shirt usability test or same-reviewer retry took place. That rubric requirement remains unmet, and the issue is intentionally open.</p>
+      </section>
+
+      <section aria-labelledby="checked">
+        <h2 id="checked">Checks and evidence</h2>
+        <p>Previously recorded Build A/B results included <strong>7 passing server tests and 40 passing Playwright browser tests</strong>, for 47 automated tests in total. The documented manual checks covered selecting sizes and quantities, rejecting invalid entries, calculating totals, completing demo checkout, and retrieving saved references and totals after refresh. The Improve pull request also passed GitHub Actions checks after the new navigation and quantity adjustments were added.</p>
+        <p>For example, size M × 3 produces $84.00; decreasing it to M × 2 produces $56.00. The updated automated tests exercise that correction, checkout and persistence after reload on both storefront versions.</p>
+        <p>These are recorded project checks, not claims of an independent user study. See <a href="https://vjs6-njit.github.io/IS117-Brand-Studio/build-ab.html">Build A/B testing evidence</a> and <a href="https://github.com/VJS6-NJIT/IS117-Brand-Studio/pull/9">the improvement change</a>. Published verification of the latest merged T-shirt changes should also be repeated directly before the live demonstration.</p>
+      </section>
+
+      <section aria-labelledby="reflection">
+        <h2 id="reflection">Result, lessons and next steps</h2>
+        <p>The project demonstrates a simulated order workflow that persists completed orders after a same-browser reload without requiring a backend. I learned that design clarity includes explaining what is and is not saved, not just making buttons work. Comparing two visual directions also reinforced the value of an inclusive, easy-to-follow layout.</p>
+        <p>Next I would run a genuine uncoached classmate test and record the reviewer's retry, test the live site again on a phone and with a keyboard, and investigate optional server-side order storage. The current version is a static educational demo, not a real storefront with payments or cross-device order access.</p>
+      </section>
+
+      <section aria-labelledby="links">
+        <h2 id="links">Project links</h2>
+        <ul>
+          <li><a href="https://vjs6-njit.github.io/IS117-Brand-Studio/explorations/modernist.html">Try the Modernist store</a></li>
+          <li><a href="https://vjs6-njit.github.io/IS117-Brand-Studio/explorations/postmodernist.html">Compare the Postmodernist store</a></li>
+          <li><a href="https://github.com/VJS6-NJIT/IS117-Brand-Studio">See the repository and code</a></li>
+          <li><a href="https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/7">Read the Improve issue</a></li>
+          <li><a href="https://vjs6-njit.github.io/IS117-Brand-Studio/build-ab.html#improve">Read the full Improve record</a></li>
+        </ul>
+      </section>
+    </main>
+    <footer>Vincent Steiner · IS117-005 · NJIT</footer>
+  </body>
+</html>
